@@ -1,0 +1,4 @@
+# Independent staged compatibility plan
+This replaces the earlier single-module proposal as the intended design. The modules keep separate IDs and lifecycle. On the successful PJZ110 reference boot, Dolby gate completed at 18.03s, Audio HAL began at 18.25s, audioserver at 18.44s. Do not use a fixed delay. The integration point is an explicit synchronous pre-HAL event after original Dolby validation; verify ownership and content of the shared config, preserve the Dolby original, and skip ViPER if any prerequisite fails. Never intentionally restart audio processes. ViPER service should observe registration and driver load only. Preserve original Dolby protection.
+This directory contains a pure decision model and tests, not a flashable implementation. No runtime device modifications are performed. A real integration must be validated against the exact firmware and NoMount build, with recovery available.
+Run: cd staged && python3 -B -m unittest -v
